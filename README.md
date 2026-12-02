@@ -323,7 +323,7 @@ Production-grade deployment pipeline managing containerized ML workloads across 
 
 <br/>
 
-<a href="mailto:renoldstephen@gmail.com"><img src="https://img.shields.io/badge/EMAIL-renoldstephen%40gmail.com-08090C?style=flat-square&logo=gmail&logoColor=EA4335&labelColor=0C0F17" height="32" alt="Direct Email" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/renoldstephen/"><img src="https://img.shields.io/badge/LINKEDIN-renoldstephen-08090C?style=flat-square&logo=linkedin&logoColor=0A66C2&labelColor=0C0F17" height="32" alt="LinkedIn Profile" /></a>&nbsp;&nbsp;<a href="https://renox23-portfolio.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-renox23--portfolio-08090C?style=flat-square&logo=vercel&logoColor=2DE2C4&labelColor=0C0F17" height="32" alt="Portfolio Site" /></a>
+<a href="mailto:renoldstephen23@gmail.com"><img src="https://img.shields.io/badge/EMAIL-renoldstephen23%40gmail.com-08090C?style=flat-square&logo=gmail&logoColor=EA4335&labelColor=0C0F17" height="32" alt="Direct Email" /></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/renoldstephen/"><img src="https://img.shields.io/badge/LINKEDIN-renoldstephen-08090C?style=flat-square&logo=linkedin&logoColor=0A66C2&labelColor=0C0F17" height="32" alt="LinkedIn Profile" /></a>&nbsp;&nbsp;<a href="https://renox23-portfolio.vercel.app/"><img src="https://img.shields.io/badge/PORTFOLIO-renox23--portfolio-08090C?style=flat-square&logo=vercel&logoColor=2DE2C4&labelColor=0C0F17" height="32" alt="Portfolio Site" /></a>
 
 <br/><br/>
 
