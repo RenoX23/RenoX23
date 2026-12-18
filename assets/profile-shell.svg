@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="258" viewBox="0 0 1040 258" role="img" aria-labelledby="name desc">
+  <title id="name">RenoX23, Renold Stephen R</title>
+  <desc id="desc">Dark terminal with a pixel ASCII wordmark and an animated profile lookup. Applied AI, agentic systems, model evaluation, and cloud engineering.</desc>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0z" fill="#8175ad" opacity=".24"/></pattern>
+    <style>
+      .mono {font-family:Consolas,"Liberation Mono",monospace}
+      .cursor {animation:blink 1.7s step-end infinite}
+      .response {animation:signal 5s ease-in-out infinite}
+      .late {animation-delay:-2.5s}
+      @keyframes blink {60% {opacity:0}}
+      @keyframes signal {45% {opacity:.35}}
+      @media(prefers-reduced-motion:reduce) {.cursor,.response {animation:none}}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="1038" height="256" rx="10" fill="#121021" stroke="#5B4D7D" stroke-width="2"/>
+  <path d="M2 45h1036v201H2z" fill="url(#grid)"/>
+  <path d="M2 44h1036" stroke="#46395F"/>
+  <g shape-rendering="crispEdges">
+    <path d="M19 20h8v8h-8z" fill="#F6B983"/><path d="M34 20h8v8h-8z" fill="#C4ACFF"/><path d="M49 20h8v8h-8z" fill="#9EEAD0"/>
+    <path d="M42 85h8v7h-8zM51 85h8v7h-8zM60 85h8v7h-8zM69 85h8v7h-8zM42 93h8v7h-8zM78 93h8v7h-8zM42 101h8v7h-8zM78 101h8v7h-8zM42 109h8v7h-8zM51 109h8v7h-8zM60 109h8v7h-8zM69 109h8v7h-8zM42 117h8v7h-8zM60 117h8v7h-8zM42 125h8v7h-8zM69 125h8v7h-8zM42 133h8v7h-8zM78 133h8v7h-8zM102 85h8v7h-8zM111 85h8v7h-8zM120 85h8v7h-8zM129 85h8v7h-8zM138 85h8v7h-8zM102 93h8v7h-8zM102 101h8v7h-8zM102 109h8v7h-8zM111 109h8v7h-8zM120 109h8v7h-8zM129 109h8v7h-8zM102 117h8v7h-8zM102 125h8v7h-8zM102 133h8v7h-8zM111 133h8v7h-8zM120 133h8v7h-8zM129 133h8v7h-8zM138 133h8v7h-8zM162 85h8v7h-8zM198 85h8v7h-8zM162 93h8v7h-8zM171 93h8v7h-8zM198 93h8v7h-8zM162 101h8v7h-8zM171 101h8v7h-8zM198 101h8v7h-8zM162 109h8v7h-8zM180 109h8v7h-8zM198 109h8v7h-8zM162 117h8v7h-8zM189 117h8v7h-8zM198 117h8v7h-8zM162 125h8v7h-8zM189 125h8v7h-8zM198 125h8v7h-8zM162 133h8v7h-8zM198 133h8v7h-8zM231 85h8v7h-8zM240 85h8v7h-8zM249 85h8v7h-8zM222 93h8v7h-8zM258 93h8v7h-8zM222 101h8v7h-8zM258 101h8v7h-8zM222 109h8v7h-8zM258 109h8v7h-8zM222 117h8v7h-8zM258 117h8v7h-8zM222 125h8v7h-8zM258 125h8v7h-8zM231 133h8v7h-8zM240 133h8v7h-8zM249 133h8v7h-8zM282 85h8v7h-8zM318 85h8v7h-8zM282 93h8v7h-8zM318 93h8v7h-8zM291 101h8v7h-8zM309 101h8v7h-8zM300 109h8v7h-8zM291 117h8v7h-8zM309 117h8v7h-8zM282 125h8v7h-8zM318 125h8v7h-8zM282 133h8v7h-8zM318 133h8v7h-8zM351 85h8v7h-8zM360 85h8v7h-8zM369 85h8v7h-8zM342 93h8v7h-8zM378 93h8v7h-8zM378 101h8v7h-8zM369 109h8v7h-8zM360 117h8v7h-8zM351 125h8v7h-8zM342 133h8v7h-8zM351 133h8v7h-8zM360 133h8v7h-8zM369 133h8v7h-8zM378 133h8v7h-8zM402 85h8v7h-8zM411 85h8v7h-8zM420 85h8v7h-8zM429 85h8v7h-8zM438 93h8v7h-8zM438 101h8v7h-8zM411 109h8v7h-8zM420 109h8v7h-8zM429 109h8v7h-8zM438 117h8v7h-8zM438 125h8v7h-8zM402 133h8v7h-8zM411 133h8v7h-8zM420 133h8v7h-8zM429 133h8v7h-8z" fill="#C4ACFF"/>
+  </g>
+  <g class="mono">
+    <text x="74" y="31" fill="#BFB3D9" font-size="17">renox23 / profile</text>
+    <text x="42" y="182" fill="#F1EAFE" font-size="31" font-weight="700">Renold Stephen R</text>
+    <text x="44" y="220" fill="#9EEAD0" font-size="19" font-weight="700">APPLIED AI / AGENTIC SYSTEMS</text>
+    <rect x="530" y="64" width="480" height="171" rx="7" fill="#1B172C" stroke="#51436D"/>
+    <text x="550" y="96" fill="#9EEAD0" font-size="21" font-weight="700">$ whoami</text>
+    <text x="550" y="129" fill="#C4ACFF" font-size="19">focus <tspan fill="#DCD4EE"> =&gt; agents, evals, applied ML</tspan></text>
+    <text x="550" y="157" fill="#C4ACFF" font-size="19">build <tspan fill="#DCD4EE"> =&gt; API, data, orchestration</tspan></text>
+    <text x="550" y="185" fill="#C4ACFF" font-size="19">ship  <tspan fill="#DCD4EE"> =&gt; container, test, monitor</tspan></text>
+    <text x="550" y="216" fill="#9EEAD0" font-size="19">$</text>
+    <path class="cursor" d="M571 201h11v16h-11z" fill="#9EEAD0"/>
+    <path class="response" d="M980 84h8v8h-8z" fill="#9EEAD0"/>
+    <path class="response late" d="M967 84h8v8h-8z" fill="#F6B983"/>
+  </g>
+</svg>

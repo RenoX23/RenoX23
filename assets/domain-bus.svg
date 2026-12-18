@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="164" viewBox="0 0 1040 164" role="img" aria-labelledby="title">
+  <title id="title">Engineering domains: agent workflows, model evaluation, applied machine learning, and ML infrastructure</title>
+  <style>
+    .mono {font-family:Consolas,"Liberation Mono",monospace}
+    .tile {fill:#211B34;stroke:#5B4D7D}
+    .name {fill:#F1EAFE;font-size:22px;font-weight:700}
+    .sub {fill:#C1B3DA;font-size:17px}
+    .bus {stroke:#685789;stroke-width:2}
+    .signal {stroke:#9EEAD0;stroke-width:3;stroke-dasharray:42 990;animation:scan 7s linear infinite}
+    @keyframes scan {from{stroke-dashoffset:42} to{stroke-dashoffset:-990}}
+    @media(prefers-reduced-motion:reduce) {.signal {animation:none;display:none}}
+  </style>
+  <rect x=".5" y=".5" width="1039" height="163" rx="8" fill="#121021" stroke="#5B4D7D"/>
+  <g class="mono">
+    <text x="23" y="32" font-size="19" font-weight="700" fill="#9EEAD0">$ ls domains/</text>
+    <path class="bus" d="M23 131h994"/>
+    <path class="signal" d="M23 131h994"/>
+    <g transform="translate(23 49)">
+      <rect class="tile" width="237" height="66" rx="5"/>
+      <text class="name" x="12" y="28">Agent systems</text><text class="sub" x="12" y="51">tools + state</text>
+      <path class="bus" d="M119 66v16"/><path d="M115 78h8v8h-8z" fill="#C4ACFF"/>
+    </g>
+    <g transform="translate(275 49)">
+      <rect class="tile" width="237" height="66" rx="5"/>
+      <text class="name" x="12" y="28">Model evaluation</text><text class="sub" x="12" y="51">baselines + evals</text>
+      <path class="bus" d="M119 66v16"/><path d="M115 78h8v8h-8z" fill="#9EEAD0"/>
+    </g>
+    <g transform="translate(527 49)">
+      <rect class="tile" width="237" height="66" rx="5"/>
+      <text class="name" x="12" y="28">Applied ML</text><text class="sub" x="12" y="51">features + models</text>
+      <path class="bus" d="M119 66v16"/><path d="M115 78h8v8h-8z" fill="#F6B983"/>
+    </g>
+    <g transform="translate(779 49)">
+      <rect class="tile" width="237" height="66" rx="5"/>
+      <text class="name" x="12" y="28">ML infrastructure</text><text class="sub" x="12" y="51">deploy + monitor</text>
+      <path class="bus" d="M119 66v16"/><path d="M115 78h8v8h-8z" fill="#C4ACFF"/>
+    </g>
+  </g>
+</svg>
