@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="126" viewBox="0 0 960 126" role="img" aria-labelledby="title description">
-  <title id="title">Evaluate, control, and cite</title>
-  <desc id="description">An animated line links three project themes: evaluation, human approval, and cited retrieval.</desc>
+  <title id="title">Build, evaluate, and operate AI systems</title>
+  <desc id="description">An animated line connects models and APIs, baselines and tests, and deployment and monitoring.</desc>
   <style>
     .base { fill:#101727; stroke:#515B77; }
     .label { fill:#F5EBD9; font:700 24px "Segoe UI",Arial,sans-serif; }
@@ -22,18 +22,18 @@
   <path class="route" d="M42 97H918"/>
   <path class="progress" d="M42 97H918"/>
   <g class="icon">
-    <path d="M59 68V56m9 12V49m9 19V42m-23 31h29"/>
-    <path d="M389 53l9-6 9 6v10c0 5-6 11-9 13-4-2-9-8-9-13zm5 10 3 3 5-7"/>
-    <path d="M715 46h16l7 7v21h-23zm16 0v8h7m-17 7h10m-10 6h10"/>
+    <path d="M61 48l-10 9 10 9m12-18l10 9-10 9m-3-23l-6 30"/>
+    <path d="M387 68V56m9 12V49m9 19V42m-23 31h29"/>
+    <path d="M714 47h28v11h-28zm0 16h28v11h-28zm6-11h1m-1 16h1"/>
   </g>
   <g class="label">
-    <text x="98" y="56">Evaluate</text>
-    <text x="427" y="56">Approve</text>
-    <text x="756" y="56">Cite</text>
+    <text x="98" y="56">Build</text>
+    <text x="427" y="56">Evaluate</text>
+    <text x="756" y="56">Operate</text>
   </g>
   <g class="caption">
-    <text x="98" y="78">Model releases</text>
-    <text x="427" y="78">Agent actions</text>
-    <text x="756" y="78">Source evidence</text>
+    <text x="98" y="78">Models + APIs</text>
+    <text x="427" y="78">Baselines + tests</text>
+    <text x="756" y="78">Deploy + monitor</text>
   </g>
 </svg>

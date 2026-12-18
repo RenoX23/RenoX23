@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="370" viewBox="0 0 1200 370" role="img" aria-labelledby="title description">
-  <title id="title">Renold Stephen R | Applied AI engineering</title>
-  <desc id="description">An illustrated Bengaluru rooftop workbench with light rain and a warm desk lamp.</desc>
+  <title id="title">Renold Stephen R | AI systems, Applied AI, and GenAI</title>
+  <desc id="description">A pixel-art rooftop workbench with light rain, a warm desk lamp, and an animated terminal prompt.</desc>
   <defs>
     <clipPath id="edge"><rect width="1200" height="370" rx="16"/></clipPath>
     <clipPath id="outdoors"><path d="M670 15H1200V188H670Z"/></clipPath>
@@ -17,11 +17,13 @@
       .rain { animation: drift 3.6s linear infinite; }
       .rain-offset { animation-delay: -1.8s; }
       .light { opacity: .45; animation: glow 7s ease-in-out infinite; }
+      .cursor { animation: blink 1.6s step-end infinite; }
       @keyframes drift { 0% { transform:translate(9px,-34px); opacity:0; } 20%,70% { opacity:.5; } 100% { transform:translate(-17px,45px); opacity:0; } }
       @keyframes glow { 50% { opacity:.82; } }
+      @keyframes blink { 55% { opacity:0; } }
       @media (prefers-reduced-motion: reduce) {
         .rain { animation: none; opacity:.19; }
-        .light { animation: none; }
+        .light, .cursor { animation: none; }
       }
     </style>
   </defs>
@@ -38,8 +40,15 @@
       <text x="48" y="157">Renold</text>
       <text x="46" y="229">Stephen R</text>
     </g>
-    <text x="50" y="87" fill="#BDC9EC" font-family="Consolas, monospace" font-size="19" font-weight="700" letter-spacing="2">BENGALURU, INDIA</text>
-    <text x="50" y="292" fill="#F5C475" font-family="Consolas, monospace" font-size="26" font-weight="700">APPLIED AI / GENAI</text>
+    <g font-family="Consolas, monospace">
+      <rect x="47" y="63" width="220" height="33" rx="4" fill="#182339" stroke="#495877"/>
+      <rect x="59" y="76" width="7" height="7" fill="#F5C475"/>
+      <text x="77" y="85" fill="#CBD8F9" font-size="18"><tspan fill="#F5C475">renox23</tspan>:~$ whoami</text>
+      <text x="50" y="282" fill="#F5C475" font-size="26" font-weight="700">AI SYSTEMS / APPLIED AI / GENAI</text>
+      <rect x="47" y="305" width="461" height="41" rx="4" fill="#0C1423" stroke="#495877"/>
+      <text x="61" y="331" fill="#D2DDF4" font-size="20"><tspan fill="#F5C475">$</tspan> docker compose up --build --wait</text>
+      <path class="cursor" fill="#F5C475" d="M443 315h10v19h-10z"/>
+    </g>
   </g>
   <rect x=".5" y=".5" width="1199" height="369" rx="16" fill="none" stroke="#515B77"/>
 </svg>
