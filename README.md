@@ -70,11 +70,53 @@ gh repo view RenoX23/EvalGate-SLM --json name,description,pushedAt,url
 
 ## Stack
 
-- **Languages and APIs** · Python, SQL, TypeScript, FastAPI, React, and Streamlit.
-- **Agents and retrieval** · LangGraph, LangChain, Groq, Hugging Face Transformers, PEFT/LoRA, BM25, BGE, pgvector, ChromaDB, and Ragas.
-- **ML and evaluation** · PyTorch, scikit-learn, LightGBM, XGBoost, Isolation Forest, TF-IDF, SHAP, Evidently AI, MLflow, and SciPy.
-- **Data and analytics** · PostgreSQL, Redis, DuckDB, MySQL, MongoDB, pandas, NumPy, Kafka, Spark, Power BI, and DAX.
-- **Cloud and delivery** · Linux, Docker, Kubernetes, Kind, HPA, Terraform, AWS, IBM Kubernetes Service, GitHub Actions, Jenkins, Argo CD, Prometheus, and Grafana.
+### Languages and APIs
+
+![Python, TypeScript, FastAPI, and React](https://skillicons.dev/icons?i=python,ts,fastapi,react&theme=dark)
+
+Python · SQL · TypeScript · FastAPI · React · Streamlit
+
+### Agents and retrieval
+
+![LangGraph](https://img.shields.io/badge/LangGraph-211B34?style=flat-square&logo=langchain&logoColor=9EEAD0)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-211B34?style=flat-square&logo=huggingface&logoColor=F6B983)
+![Groq](https://img.shields.io/badge/Groq-211B34?style=flat-square&logo=groq&logoColor=C4ACFF)
+![PEFT / LoRA](https://img.shields.io/badge/PEFT%20%2F%20LoRA-211B34?style=flat-square)
+![pgvector](https://img.shields.io/badge/pgvector-211B34?style=flat-square&logo=postgresql&logoColor=9EEAD0)
+
+LangGraph · LangChain · Groq · Hugging Face Transformers · PEFT/LoRA · BM25 · BGE · pgvector · ChromaDB · Ragas
+
+### ML and evaluation
+
+![PyTorch and scikit-learn](https://skillicons.dev/icons?i=pytorch,scikitlearn&theme=dark)
+
+![LightGBM](https://img.shields.io/badge/LightGBM-211B34?style=flat-square)
+![SHAP](https://img.shields.io/badge/SHAP-211B34?style=flat-square)
+![Evidently AI](https://img.shields.io/badge/Evidently%20AI-211B34?style=flat-square)
+![MLflow](https://img.shields.io/badge/MLflow-211B34?style=flat-square&logo=mlflow&logoColor=9EEAD0)
+![SciPy](https://img.shields.io/badge/SciPy-211B34?style=flat-square&logo=scipy&logoColor=C4ACFF)
+
+PyTorch · scikit-learn · LightGBM · XGBoost · Isolation Forest · TF-IDF · SHAP · Evidently AI · MLflow · SciPy
+
+### Data and analytics
+
+![PostgreSQL, Redis, MySQL, MongoDB, and Kafka](https://skillicons.dev/icons?i=postgres,redis,mysql,mongodb,kafka&theme=dark)
+
+![DuckDB](https://img.shields.io/badge/DuckDB-211B34?style=flat-square&logo=duckdb&logoColor=F6B983)
+![pandas](https://img.shields.io/badge/pandas-211B34?style=flat-square&logo=pandas&logoColor=C4ACFF)
+![NumPy](https://img.shields.io/badge/NumPy-211B34?style=flat-square&logo=numpy&logoColor=9EEAD0)
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-211B34?style=flat-square&logo=apachespark&logoColor=F6B983)
+![Power BI](https://img.shields.io/badge/Power%20BI-211B34?style=flat-square)
+
+PostgreSQL · Redis · DuckDB · MySQL · MongoDB · pandas · NumPy · Kafka · Spark · Power BI · DAX
+
+### Cloud and delivery
+
+![Linux, Docker, Kubernetes, Terraform, AWS, GitHub Actions, Jenkins, Prometheus, and Grafana](https://skillicons.dev/icons?i=linux,docker,kubernetes,terraform,aws,githubactions,jenkins,prometheus,grafana&perline=5&theme=dark)
+
+![Argo CD](https://img.shields.io/badge/Argo%20CD-211B34?style=flat-square&logo=argo&logoColor=F6B983)
+
+Linux · Docker · Kubernetes · Kind · HPA · Terraform · AWS · IBM Kubernetes Service · GitHub Actions · Jenkins · Argo CD · Prometheus · Grafana
 
 ## Contact
 
