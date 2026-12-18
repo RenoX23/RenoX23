@@ -1,39 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="126" viewBox="0 0 960 126" role="img" aria-labelledby="title description">
-  <title id="title">Build, evaluate, and operate AI systems</title>
-  <desc id="description">An animated line connects models and APIs, baselines and tests, and deployment and monitoring.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="166" viewBox="0 0 960 166" role="img" aria-labelledby="title description">
+  <title id="title">ResolveOps Agent runtime trace</title>
+  <desc id="description">An example workflow shows the agent reading a support ticket, checking policy, waiting for approval, and recording a simulated refund.</desc>
   <style>
-    .base { fill:#101727; stroke:#515B77; }
-    .label { fill:#F5EBD9; font:700 24px "Segoe UI",Arial,sans-serif; }
-    .caption { fill:#BDC9EC; font:16px Consolas,monospace; }
-    .icon { fill:none; stroke:#F5C475; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
-    .route { fill:none; stroke:#5E6D91; stroke-width:1.5; }
-    .progress { fill:none; stroke:#F5C475; stroke-width:2.5; stroke-dasharray:52 824; animation:pass 8s linear infinite; }
-    @keyframes pass { from { stroke-dashoffset:52; } to { stroke-dashoffset:-824; } }
-    @media (prefers-color-scheme: light) {
-      .base { fill:#F8F3E9; stroke:#D0C1AC; }
-      .label { fill:#202B40; }
-      .caption { fill:#4A5670; }
-      .icon,.progress { stroke:#935412; }
-      .route { stroke:#B6A58D; }
+    .base { fill:#0E1427; stroke:#556190; }
+    .card { fill:#18223C; stroke:#465578; }
+    .review { stroke:#E2AD6E; stroke-dasharray:4 3; }
+    .label { fill:#E9EDFF; font:700 26px "Segoe UI",Arial,sans-serif; }
+    .caption { fill:#B5C1E8; font:17px Consolas,monospace; }
+    .meta { fill:#A8F3CE; font:700 18px Consolas,monospace; }
+    .path { fill:none; stroke:#5A6A93; stroke-width:2; }
+    .trace { fill:none; stroke:#A8F3CE; stroke-width:3; stroke-dasharray:28 880; animation:dispatch 8s linear infinite; }
+    .node { fill:#A8F3CE; animation:step 8s ease-in-out infinite; }
+    .node-policy { animation-delay:1.6s; }
+    .node-review { fill:#F7C27C; animation-delay:3.2s; }
+    .node-ledger { animation-delay:4.8s; }
+    @keyframes dispatch {
+      0% { stroke-dashoffset:28; }
+      58%,72% { stroke-dashoffset:-552; }
+      100% { stroke-dashoffset:-880; }
     }
-    @media (prefers-reduced-motion: reduce) { .progress { animation:none; opacity:0; } }
+    @keyframes step { 0%,45%,100% {opacity:.44} 18% {opacity:1} }
+    @media (prefers-color-scheme: light) {
+      .base { fill:#F1F2FC; stroke:#B4BDD9; }
+      .card { fill:#FFFFFF; stroke:#ADB8D7; }
+      .review { stroke:#865026; }
+      .label { fill:#1B2947; }
+      .caption { fill:#445777; }
+      .meta,.node { fill:#176752; }
+      .node-review { fill:#9B5424; }
+      .path { stroke:#9CAED2; }
+      .trace { stroke:#16715D; }
+    }
+    @media (prefers-reduced-motion: reduce) { .trace {display:none;animation:none} .node {animation:none} }
   </style>
-  <rect class="base" x=".5" y=".5" width="959" height="125" rx="13"/>
-  <path class="route" d="M42 97H918"/>
-  <path class="progress" d="M42 97H918"/>
-  <g class="icon">
-    <path d="M61 48l-10 9 10 9m12-18l10 9-10 9m-3-23l-6 30"/>
-    <path d="M387 68V56m9 12V49m9 19V42m-23 31h29"/>
-    <path d="M714 47h28v11h-28zm0 16h28v11h-28zm6-11h1m-1 16h1"/>
+  <rect class="base" x=".5" y=".5" width="959" height="165" rx="12"/>
+  <text class="meta" x="25" y="31">RESOLVEOPS / RUNTIME TRACE</text>
+  <text class="caption" x="935" y="31" text-anchor="end">EXAMPLE FLOW</text>
+  <path class="path" d="M24 141H936"/>
+  <path class="trace" d="M24 141H936"/>
+  <g transform="translate(24 48)">
+    <rect class="card" width="213" height="76" rx="7"/>
+    <path class="node" d="M14 17h7v7h-7z"/>
+    <text class="label" x="29" y="34">Intake</text>
+    <text class="caption" x="14" y="59">Read ticket</text>
+    <path class="path" d="M106 76v17"/>
   </g>
-  <g class="label">
-    <text x="98" y="56">Build</text>
-    <text x="427" y="56">Evaluate</text>
-    <text x="756" y="56">Operate</text>
+  <g transform="translate(257 48)">
+    <rect class="card" width="213" height="76" rx="7"/>
+    <path class="node node-policy" d="M14 17h7v7h-7z"/>
+    <text class="label" x="29" y="34">Policy check</text>
+    <text class="caption" x="14" y="59">Verify eligibility</text>
+    <path class="path" d="M106 76v17"/>
   </g>
-  <g class="caption">
-    <text x="98" y="78">Models + APIs</text>
-    <text x="427" y="78">Baselines + tests</text>
-    <text x="756" y="78">Deploy + monitor</text>
+  <g transform="translate(490 48)">
+    <rect class="card review" width="213" height="76" rx="7"/>
+    <path class="node node-review" d="M14 17h7v7h-7z"/>
+    <text class="label" x="29" y="34">Approval</text>
+    <text class="caption" x="14" y="59">Pause for human</text>
+    <path class="path" d="M106 76v17"/>
+  </g>
+  <g transform="translate(723 48)">
+    <rect class="card" width="213" height="76" rx="7"/>
+    <path class="node node-ledger" d="M14 17h7v7h-7z"/>
+    <text class="label" x="29" y="34">Mock ledger</text>
+    <text class="caption" x="14" y="59">Record refund</text>
+    <path class="path" d="M106 76v17"/>
   </g>
 </svg>
