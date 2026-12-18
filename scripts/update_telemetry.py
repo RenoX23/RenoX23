@@ -8,208 +8,183 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from dataclasses import dataclass
+from datetime import datetime
+from html import escape
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 API = "https://api.github.com"
 API_VERSION = "2022-11-28"
-ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "assets" / "telemetry.svg"
+OUTPUT = Path(__file__).resolve().parents[1] / "assets" / "telemetry.svg"
+CARD_LIMIT = 3
+
+SELECTED_WORK = {
+    "evalgate-slm": ("EvalGate-SLM", "LLM evaluation"),
+    "resolveops-agent": ("ResolveOps Agent", "Agent workflows"),
+    "finaudit-rag": ("FinAudit-RAG", "Document intelligence"),
+    "issuelens-ai": ("IssueLens", "Applied ML"),
+    "invoicematch-document-ai": ("InvoiceMatch", "Document AI"),
+    "regulatory-compliance-hybrid-rag": ("IndicCompliance", "Hybrid retrieval"),
+    "kubeiq-ops-agent": ("KubeIQ", "Cloud operations"),
+    "saas-churn-early-warning-mlops": ("SaaS Churn", "ML monitoring"),
+    "realtime-payment-fraud-redis": ("Payment Fraud", "ML inference"),
+    "job-market-intelligence": ("Job Market Intel", "Data analytics"),
+}
 
 
-def github_get(path: str, token: str):
+@dataclass(frozen=True)
+class RepositoryActivity:
+    title: str
+    area: str
+    pushed_at: datetime
+
+
+def github_get(path: str, token: str | None) -> object:
     url = f"{API}{path}"
-    request = urllib.request.Request(
-        url,
-        headers={
-            "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {token}",
-            "X-GitHub-Api-Version": API_VERSION,
-            "User-Agent": "RenoX23-profile-telemetry",
-        },
-    )
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": API_VERSION,
+        "User-Agent": "RenoX23-profile-telemetry",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
 
-    last_error = None
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                return json.loads(response.read().decode("utf-8"))
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
-            last_error = exc
-            if attempt < 2:
-                time.sleep(2 ** attempt)
+            with urllib.request.urlopen(request, timeout=20) as response:
+                return json.load(response)
+        except (urllib.error.URLError, TimeoutError) as exc:
+            if attempt == 2:
+                raise RuntimeError(
+                    f"GitHub API request failed for {url}: {exc}"
+                ) from exc
+            time.sleep(2**attempt)
+    raise AssertionError("GitHub request attempts exhausted")
 
-    raise RuntimeError(f"GitHub API request failed: {url} :: {last_error}")
 
-
-def get_metrics(username: str, token: str) -> dict[str, int]:
-    encoded = urllib.parse.quote(username)
-    user = github_get(f"/users/{encoded}", token)
-
-    if not isinstance(user, dict):
-        raise RuntimeError("Unexpected /users response")
-
-    repos_count = int(user.get("public_repos", 0))
-    followers = int(user.get("followers", 0))
-
-    stars = 0
+def get_activity(username: str, token: str | None) -> list[RepositoryActivity]:
+    username = urllib.parse.quote(username, safe="")
+    entries = []
     page = 1
-
-    while True:
+    while len(entries) < CARD_LIMIT:
         repos = github_get(
-            f"/users/{encoded}/repos?per_page=100&page={page}&type=owner&sort=updated",
+            f"/users/{username}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page={page}",
             token,
         )
-
-        if not isinstance(repos, list) or not repos:
-            break
+        if not isinstance(repos, list):
+            raise TypeError("Expected a GitHub repository list")
 
         for repo in repos:
-            if not repo.get("fork", False):
-                stars += int(repo.get("stargazers_count", 0))
+            if repo.get("private") or repo.get("fork") or repo.get("archived"):
+                continue
+            work = SELECTED_WORK.get(repo["name"].casefold())
+            if work and repo.get("pushed_at"):
+                pushed_at = datetime.fromisoformat(
+                    repo["pushed_at"].replace("Z", "+00:00")
+                )
+                entries.append(RepositoryActivity(*work, pushed_at))
+                if len(entries) == CARD_LIMIT:
+                    return entries
 
         if len(repos) < 100:
             break
-
         page += 1
 
-    return {
-        "repos": repos_count,
-        "stars": stars,
-        "followers": followers,
-    }
+    if not entries:
+        raise ValueError("No public project activity was found")
+    return entries
 
 
-def esc(value: object) -> str:
-    return (
-        str(value)
-        .replace("&", "&amp;")
-        .replace("<", "&lt;")
-        .replace(">", "&gt;")
-        .replace('"', "&quot;")
-        .replace("'", "&apos;")
-    )
+def render_svg(entries: list[RepositoryActivity]) -> str:
+    accents = ("#F5C475", "#B3C6FC", "#89D7BF")
+    card_width = (912 - 12 * (len(entries) - 1)) // len(entries)
+    cards = []
+    descriptions = []
 
+    for index, (entry, accent) in enumerate(zip(entries, accents, strict=False)):
+        left = 24 + index * (card_width + 12)
+        date = entry.pushed_at.strftime("%d %b %Y")
+        descriptions.append(f"{entry.title}, pushed {date}")
+        cards.append(
+            f"""  <g transform="translate({left} 78)">
+    <rect class="card" width="{card_width}" height="114" rx="10"/>
+    <rect x="1" y="1" width="{card_width - 2}" height="112" rx="9" fill="{accent}" opacity=".065"/>
+    <path d="M{card_width - 76} 114l62-86m-26 86l38-54" stroke="{accent}" stroke-width="7"
+      opacity=".10" fill="none"/>
+    <rect x="13" y="15" width="8" height="8" fill="{accent}" class="beat"
+      style="animation-delay:{index * 0.7:.1f}s"/>
+    <text class="tag" x="29" y="23">{escape(entry.area.upper())}</text>
+    <text class="project" x="14" y="60">{escape(entry.title)}</text>
+    <text class="date" x="14" y="91">{date}</text>
+  </g>"""
+        )
 
-def bar_width(value: int, maximum: int, min_width: int = 140, max_width: int = 430) -> int:
-    if maximum <= 0:
-        return min_width
-    ratio = min(1.0, max(0.0, value / maximum))
-    return round(min_width + ratio * (max_width - min_width))
-
-
-def render_svg(username: str, metrics: dict[str, int]) -> str:
-    repos = metrics["repos"]
-    stars = metrics["stars"]
-    followers = metrics["followers"]
-
-    open_source_width = bar_width(stars, max(stars, 25))
-    public_data_width = bar_width(followers, max(followers, 25))
-    ai_systems_width = bar_width(repos, max(repos, 50))
-    username_lower = esc(username.lower())
-
-    svg = """<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430">
-  <defs>
-    <style>
-      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .body { font-size: 17px; fill: #EDF0F7; }
-      .label { font-size: 16px; font-weight: 700; fill: #EDF0F7; letter-spacing: 1.5px; }
-      .muted { fill: #7C8699; }
-      .accent { fill: #2DE2C4; }
-    </style>
-  </defs>
-
-  <rect width="1200" height="430" rx="16" fill="#08090C"/>
-  <rect x="1" y="1" width="1198" height="428" rx="15" fill="none" stroke="#1B2130" stroke-width="1.5"/>
-
-  <rect x="20" y="20" width="1160" height="44" rx="10" fill="#0C0F17"/>
-  <rect x="20" y="20" width="1160" height="44" rx="10" fill="none" stroke="#1B2130" stroke-width="1"/>
-  <circle cx="44" cy="42" r="6" fill="#FF5F56"/>
-  <circle cx="66" cy="42" r="6" fill="#FFBD2E"/>
-  <circle cx="88" cy="42" r="6" fill="#27D16F"/>
-
-  <text x="600" y="47" text-anchor="middle" class="mono muted" font-size="14" letter-spacing="0.5">
-    __USERNAME__@github: ~ — ./telemetry.sh
-  </text>
-  <text x="1150" y="47" text-anchor="end" class="mono muted" font-size="12" letter-spacing="1">
-    BENGALURU · 12.97° N, 77.59° E
-  </text>
-
-  <text x="46" y="102" class="mono accent" font-size="17" font-weight="700">
-    __USERNAME__:~$ ./telemetry.sh --mode=production
-  </text>
-
-  <text x="46" y="146" class="mono label">PROFILE VITALS</text>
-  <line x1="46" y1="162" x2="1154" y2="162" stroke="#1B2130" stroke-width="1"/>
-
-  <text x="46" y="198" class="mono body">PUBLIC REPOS</text>
-  <text x="310" y="198" class="mono body" font-weight="700">__REPOS__</text>
-
-  <text x="46" y="232" class="mono body">STARS</text>
-  <text x="310" y="232" class="mono body" font-weight="700">__STARS__</text>
-
-  <text x="46" y="266" class="mono body">FOLLOWERS</text>
-  <text x="310" y="266" class="mono body" font-weight="700">__FOLLOWERS__</text>
-
-  <text x="46" y="310" class="mono label">SHIPPED ARTIFACTS</text>
-  <text x="1154" y="310" text-anchor="end" class="mono accent" font-size="20" font-weight="700">LIVE</text>
-
-  <text x="46" y="344" class="mono body">OPEN-SOURCE TOOLS</text>
-  <rect x="310" y="326" width="__OPEN_SOURCE_WIDTH__" height="22" rx="4" fill="#2DE2C4"/>
-
-  <text x="46" y="376" class="mono body">PUBLIC DATASETS</text>
-  <rect x="310" y="358" width="__PUBLIC_DATA_WIDTH__" height="22" rx="4" fill="#5AA9FF"/>
-
-  <text x="46" y="408" class="mono body">AI SYSTEMS</text>
-  <rect x="310" y="390" width="__AI_SYSTEMS_WIDTH__" height="22" rx="4" fill="#A78BFA"/>
-
-  <text x="820" y="344" class="mono label">ENGINEERING STATUS</text>
-  <text x="820" y="376" class="mono accent" font-size="16" font-weight="700">
-    ● OPEN TO WORK
-  </text>
-  <text x="820" y="402" class="mono muted" font-size="13">
-    AI Systems · MLOps · Data Engineering
-  </text>
-</svg>"""
-
-    replacements = {
-        "__USERNAME__": username_lower,
-        "__REPOS__": str(repos),
-        "__STARS__": str(stars),
-        "__FOLLOWERS__": str(followers),
-        "__OPEN_SOURCE_WIDTH__": str(open_source_width),
-        "__PUBLIC_DATA_WIDTH__": str(public_data_width),
-        "__AI_SYSTEMS_WIDTH__": str(ai_systems_width),
-    }
-
-    for key, value in replacements.items():
-        svg = svg.replace(key, value)
-
-    return svg
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="960" height="216" viewBox="0 0 960 216"
+  role="img" aria-labelledby="title details">
+  <title id="title">Recent project pushes</title>
+  <desc id="details">{escape("; ".join(descriptions))}. Dates from GitHub public repositories.</desc>
+  <style>
+    .frame {{ fill:#101727; stroke:#515B77; }}
+    .card {{ fill:#182239; stroke:#435171; }}
+    .heading,.project {{ fill:#F5EBD9; font:700 27px "Segoe UI",Arial,sans-serif; }}
+    .tag,.date,.source {{ fill:#BDC9EC; font:19px Consolas,monospace; }}
+    .source {{ font-size:17px; }}
+    .track {{ stroke:#59688C; }}
+    .beam {{ stroke:#F5C475; stroke-width:2; stroke-dasharray:92 912; animation:scan 10s linear infinite; }}
+    .beat {{ animation:beat 3.2s ease-in-out infinite; }}
+    @keyframes scan {{ from {{ stroke-dashoffset:92; }} to {{ stroke-dashoffset:-912; }} }}
+    @keyframes beat {{ 50% {{ opacity:.42; }} }}
+    @media (prefers-color-scheme: light) {{
+      .frame {{ fill:#F8F3E9; stroke:#C0A98B; }}
+      .card {{ fill:#FFFFFF; stroke:#C0B4A1; }}
+      .heading,.project {{ fill:#202B40; }}
+      .tag,.date,.source {{ fill:#434D63; }}
+      .track {{ stroke:#C2AD93; }}
+      .beam {{ stroke:#985B10; }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .beam {{ display:none; }}
+      .beat {{ animation:none; }}
+    }}
+  </style>
+  <rect class="frame" x=".5" y=".5" width="959" height="215" rx="14"/>
+  <text class="heading" x="24" y="43">Recent project pushes</text>
+  <text class="source" x="936" y="43" text-anchor="end">GITHUB ACTIVITY</text>
+  <path class="track" d="M24 60H936"/>
+  <path class="beam" d="M24 60H936"/>
+{chr(10).join(cards)}
+</svg>
+"""
 
 
 def main() -> int:
-    token = os.getenv("GITHUB_TOKEN")
     username = os.getenv("GITHUB_USERNAME", "RenoX23")
-
-    if not token:
-        print("ERROR: GITHUB_TOKEN is missing.", file=sys.stderr)
-        return 1
-
+    token = os.getenv("GITHUB_TOKEN")
     try:
-        print(f"Fetching GitHub telemetry for {username}...")
-        metrics = get_metrics(username, token)
-        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-        OUTPUT.write_text(render_svg(username, metrics), encoding="utf-8")
+        entries = get_activity(username, token)
+        svg = render_svg(entries)
+        if OUTPUT.exists() and OUTPUT.read_text(encoding="utf-8") == svg:
+            print("Project activity unchanged.")
+            return 0
 
-        print(
-            f"Telemetry updated successfully: repos={metrics['repos']}, "
-            f"stars={metrics['stars']}, followers={metrics['followers']}"
-        )
-        return 0
-
-    except Exception as exc:
+        with NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="\n", dir=OUTPUT.parent, delete=False
+        ) as temporary:
+            staged = Path(temporary.name)
+            try:
+                temporary.write(svg)
+                temporary.close()
+                staged.replace(OUTPUT)
+            finally:
+                staged.unlink(missing_ok=True)
+    except (OSError, TypeError, ValueError, RuntimeError) as exc:
         print(f"Telemetry generation failed: {exc}", file=sys.stderr)
         return 1
+
+    print(f"Updated activity for {len(entries)} projects.")
+    return 0
 
 
 if __name__ == "__main__":

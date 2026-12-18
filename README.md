@@ -42,15 +42,24 @@ Answers questions about Indian financial filings and regulatory documents with P
 
 ### Applied AI & GenAI
 
-![Python, FastAPI, and React](https://skillicons.dev/icons?i=python,fastapi,react&theme=dark)
+![Python, FastAPI, React, and TypeScript](https://skillicons.dev/icons?i=python,fastapi,react,ts&theme=dark)
 
-- **Agents and inference** · Python, FastAPI, LangGraph, LangChain, Groq, and React.
+![LangGraph](https://img.shields.io/badge/LangGraph-263650?style=flat-square&logo=langchain&logoColor=F5C475)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-263650?style=flat-square&logo=huggingface&logoColor=F5C475)
+![Groq](https://img.shields.io/badge/Groq-263650?style=flat-square&logo=groq&logoColor=F5C475)
+
+- **Agents and inference** · Python, FastAPI, LangGraph, LangChain, Groq, React, and TypeScript.
 - **Evaluation and adaptation** · Prompt and model comparisons, regression gates, Hugging Face Transformers, BERT-tiny, and PEFT/LoRA.
 - **Retrieval and reranking** · BM25, dense retrieval, BGE cross-encoders, pgvector, and ChromaDB. Earlier IndicCompliance experiments used Ragas.
 
 ### Applied ML & MLOps
 
 ![scikit-learn and PyTorch](https://skillicons.dev/icons?i=scikitlearn,pytorch&theme=dark)
+
+![LightGBM](https://img.shields.io/badge/LightGBM-263650?style=flat-square)
+![SHAP](https://img.shields.io/badge/SHAP-263650?style=flat-square)
+![Evidently AI](https://img.shields.io/badge/Evidently%20AI-263650?style=flat-square)
+![MLflow](https://img.shields.io/badge/MLflow-263650?style=flat-square&logo=mlflow&logoColor=F5C475)
 
 - **Modeling** · scikit-learn, PyTorch, LightGBM, XGBoost, Isolation Forest, and TF-IDF.
 - **Monitoring and explainability** · SHAP, Evidently AI, KS tests, Population Stability Index (PSI), and SciPy.
@@ -59,12 +68,22 @@ Answers questions about Indian financial filings and regulatory documents with P
 
 ![PostgreSQL, Redis, and Kafka](https://skillicons.dev/icons?i=postgres,redis,kafka&theme=dark)
 
+![DuckDB](https://img.shields.io/badge/DuckDB-263650?style=flat-square&logo=duckdb&logoColor=F5C475)
+![pandas](https://img.shields.io/badge/pandas-263650?style=flat-square&logo=pandas&logoColor=F5C475)
+![NumPy](https://img.shields.io/badge/NumPy-263650?style=flat-square&logo=numpy&logoColor=F5C475)
+![Apache Spark](https://img.shields.io/badge/Apache%20Spark-263650?style=flat-square&logo=apachespark&logoColor=F5C475)
+![Streamlit](https://img.shields.io/badge/Streamlit-263650?style=flat-square&logo=streamlit&logoColor=F5C475)
+![Power BI](https://img.shields.io/badge/Power%20BI-263650?style=flat-square)
+
 - **Data and features** · SQL, PostgreSQL, DuckDB, Redis sorted sets (ZSETs), pandas, and NumPy.
 - **Pipelines and analysis** · Kafka and Spark for fault-injection research, Power BI and DAX for analytics, and Streamlit for ML prototypes.
 
 ### Cloud, delivery & observability
 
 ![Docker, Kubernetes, Terraform, AWS, Jenkins, Prometheus, Grafana, and GitHub Actions](https://skillicons.dev/icons?i=docker,kubernetes,terraform,aws,jenkins,prometheus,grafana,githubactions&perline=4&theme=dark)
+
+![Linux, Git, MySQL, and MongoDB](https://skillicons.dev/icons?i=linux,git,mysql,mongodb&theme=dark)
+![Argo CD](https://img.shields.io/badge/Argo%20CD-263650?style=flat-square&logo=argo&logoColor=F5C475)
 
 - **Infrastructure** · Linux, Docker, Docker Compose, Kubernetes, Kind, HPA, AWS, Terraform, and IBM Kubernetes Service.
 - **CI and monitoring** · GitHub Actions, Jenkins, Prometheus, and Grafana.
@@ -88,6 +107,10 @@ I built and benchmarked the GapIQ NLP matching system at **Mesanite (IIIC)**. At
 I’m pursuing an **M.Tech in Computer Science at CHRIST University**, with research on explainable log anomaly detection. In 2026, I presented work on anomaly detection in cloud-native ETL at ADCIS and SLA–carbon trade-offs in Kubernetes autoscaling at ICSISCET. I also co-authored [Real-Time Object Detection System Using YOLO and Raspberry Pi](https://ijirt.org/Article?manuscript=178465).
 
 ## GitHub activity
+
+[![Recent pushes across selected public projects](./assets/telemetry.svg)](https://github.com/RenoX23?tab=repositories)
+
+The project tiles show push dates from GitHub. The [telemetry workflow](https://github.com/RenoX23/RenoX23/actions/workflows/update-telemetry.yml) refreshes them weekly and on pushes to this profile repository.
 
 <picture>
   <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/RenoX23/RenoX23/output/github-snake-dark.svg">
