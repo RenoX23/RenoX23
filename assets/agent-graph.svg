@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="262" viewBox="0 0 1120 262" role="img" aria-labelledby="title description">
+  <title id="title">ResolveOps refund approval path</title>
+  <desc id="description">Triage applies refund policy. Only pending proposals reach a human approval interrupt. Rejection ends without a write. After approval, the workflow locks and rechecks policy and order evidence before recording a simulated refund.</desc>
+  <style>
+    .base {fill:#0C1416;stroke:#354A48}
+    .node {fill:#122122;stroke:#3E5955}
+    .gate {fill:#241E17;stroke:#AD8F65}
+    .line {fill:none;stroke:#64827D;stroke-width:2}
+    .pulse {fill:none;stroke:#A2DCCB;stroke-width:3;stroke-dasharray:35 190;animation:transit 3.8s linear infinite}
+    .mono {font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}
+    .name {font-size:23px;font-weight:700;fill:#EDF7F4}
+    .caption {font-size:17px;fill:#ACC0BD}
+    .gate-text {fill:#F1C78E}
+    .title {font-size:20px;font-weight:700;fill:#A2DCCB}
+    @keyframes transit {from {stroke-dashoffset:35} to {stroke-dashoffset:-190}}
+    @media (prefers-reduced-motion: reduce) {.pulse {animation:none;display:none}}
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 7 3.5 0 7z" fill="#64827D"/>
+    </marker>
+  </defs>
+  <rect class="base" x=".5" y=".5" width="1119" height="261" rx="7"/>
+  <path d="M25 25h7v7h-7z" fill="#A2DCCB" shape-rendering="crispEdges"/>
+  <text class="mono title" x="44" y="36">REFUND APPROVAL PATH</text>
+  <text class="mono caption" x="1095" y="36" text-anchor="end">RESOLVEOPS / SIMULATION</text>
+  <path class="line" d="M24 50h1072"/>
+  <path class="line" d="M239 106h41m232 0h41m232 0h41" marker-end="url(#arrow)"/>
+  <path class="line" d="M131 143v24h25m244-24v24h27m243-24v24h27"/>
+  <path class="pulse" d="M239 106h40"/>
+  <g class="mono">
+    <g transform="translate(24 69)">
+      <rect class="node" width="214" height="74" rx="5"/>
+      <text class="name" x="13" y="31">triage</text>
+      <text class="caption" x="13" y="56">rules + eligibility</text>
+    </g>
+    <g transform="translate(281 69)">
+      <rect class="gate" width="230" height="74" rx="5"/>
+      <text class="name gate-text" x="13" y="31">interrupt()</text>
+      <text class="caption" x="13" y="56">operator approval</text>
+    </g>
+    <g transform="translate(554 69)">
+      <rect class="node" width="230" height="74" rx="5"/>
+      <text class="name" x="13" y="31">revalidate</text>
+      <text class="caption" x="13" y="56">lock order + policy</text>
+    </g>
+    <g transform="translate(827 69)">
+      <rect class="node" width="269" height="74" rx="5"/>
+      <text class="name" x="13" y="31">mock ledger</text>
+      <text class="caption" x="13" y="56">record approved refund</text>
+    </g>
+    <text class="caption" x="24" y="199">Other outcome → END</text>
+    <text class="caption" x="281" y="199">Reject → no write</text>
+    <text class="caption" x="554" y="199">Evidence changed → no write</text>
+    <text class="caption" x="24" y="236">Writes occur only after approval and a fresh policy check.</text>
+  </g>
+</svg>
